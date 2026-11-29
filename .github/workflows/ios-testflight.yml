@@ -1,0 +1,148 @@
+name: iOS TestFlight
+
+# Kurulum adımları: docs/testflight.md
+#
+# Elle çalıştırıldığında ("Run workflow") derler, imzalar ve TestFlight'a yükler.
+# iOS ya da paket dosyaları değişip gönderildiğinde yalnızca derlemeyi sınar;
+# bu durumda Apple anahtarlarına dokunulmaz.
+
+on:
+  workflow_dispatch:
+    inputs:
+      upload:
+        description: "TestFlight'a yükle (kapalıysa yalnızca derlenir)"
+        type: boolean
+        default: true
+      price_source:
+        description: Fiyat kaynağı
+        type: choice
+        options: [harem, fake]
+        default: harem
+  push:
+    paths:
+      - .github/workflows/ios-testflight.yml
+      - ios/**
+      - pubspec.yaml
+      - pubspec.lock
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-testflight
+  cancel-in-progress: false
+
+jobs:
+  build:
+    # App Store Connect en az Xcode 26 ile derlenmiş uygulama kabul eder.
+    runs-on: macos-26
+    timeout-minutes: 60
+    env:
+      FLUTTER_VERSION: 3.50.1
+      UPLOAD: ${{ github.event_name == 'workflow_dispatch' && inputs.upload }}
+      PRICE_SOURCE: ${{ inputs.price_source || 'harem' }}
+      # İkisi de genel değerlerdir; uygulamanın içine gömülür.
+      SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+      SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY }}
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Gizli anahtar uygulamaya girmesin
+        run: |
+          case "$SUPABASE_ANON_KEY" in
+            sb_secret_*)
+              echo "::error::SUPABASE_ANON_KEY gizli (secret) anahtar. Publishable ya da anon anahtarı kullan."
+              exit 1 ;;
+            *.*.*)
+              payload=$(printf '%s' "$SUPABASE_ANON_KEY" | cut -d. -f2 | tr '_-' '/+')
+              while [ $(( ${#payload} % 4 )) -ne 0 ]; do payload="$payload="; done
+              if printf '%s' "$payload" | base64 -d | grep -q service_role; then
+                echo "::error::SUPABASE_ANON_KEY service_role anahtarı. Anon anahtarı kullan."
+                exit 1
+              fi ;;
+          esac
+
+      - name: Yükleme ayarlarını denetle
+        if: env.UPLOAD == 'true'
+        env:
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+        run: |
+          missing=0
+          for name in APPLE_TEAM_ID ASC_KEY_ID ASC_ISSUER_ID ASC_PRIVATE_KEY SUPABASE_URL SUPABASE_ANON_KEY; do
+            if [ -z "$(printenv "$name")" ]; then
+              echo "::error::$name tanımlı değil (bkz. docs/testflight.md)"
+              missing=1
+            fi
+          done
+          exit $missing
+
+      - name: Flutter kur
+        run: |
+          git clone --depth 1 --branch "$FLUTTER_VERSION" https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+
+      - name: Paketleri indir
+        run: |
+          flutter --version
+          flutter pub get
+
+      - name: Xcode ayarlarını üret
+        run: |
+          flutter build ios --release --config-only --no-codesign \
+            --build-number="$GITHUB_RUN_NUMBER" \
+            --dart-define=PRICE_SOURCE="$PRICE_SOURCE" \
+            --dart-define=SUPABASE_URL="$SUPABASE_URL" \
+            --dart-define=SUPABASE_ANON_KEY="$SUPABASE_ANON_KEY"
+
+      # İmzasız arşivlenir; imza yükleme adımında Apple'ın bulut sertifikasıyla
+      # atılır. Böylece sertifika dosyası saklamak gerekmez.
+      - name: Arşivle
+        run: |
+          set -o pipefail
+          xcodebuild archive \
+            -workspace ios/Runner.xcworkspace \
+            -scheme Runner \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -archivePath "$RUNNER_TEMP/Runner.xcarchive" \
+            CODE_SIGNING_ALLOWED=NO \
+            | xcbeautify --renderer github-actions
+
+      - name: İmzala ve TestFlight'a yükle
+        if: env.UPLOAD == 'true'
+        env:
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+        run: |
+          key="$RUNNER_TEMP/AuthKey.p8"
+          trap 'rm -f "$key"' EXIT
+          (umask 077 && printf '%s\n' "$ASC_PRIVATE_KEY" > "$key")
+
+          cat > "$RUNNER_TEMP/ExportOptions.plist" <<EOF
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>upload</string>
+            <key>teamID</key><string>$APPLE_TEAM_ID</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>manageAppVersionAndBuildNumber</key><false/>
+          </dict>
+          </plist>
+          EOF
+
+          xcodebuild -exportArchive \
+            -archivePath "$RUNNER_TEMP/Runner.xcarchive" \
+            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" \
+            -exportPath "$RUNNER_TEMP/export" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$key" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID"

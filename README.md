@@ -140,4 +140,5 @@ doğruluğunu ayrıca kontrol etmek gerekir.
 - Detay ekranında gün aralığı ve dönem seçici yok. Grafik, uygulama açıkken gelen
   son 60 fiyattan çizilir.
 - Sahte modda hesap silinince cihazdaki varlıklar kalır (yalnızca geliştirme modu).
-- iOS derlemesi Linux'ta yapılamaz. İlk iOS derlemesini bir Mac'te al.
+- iOS derlemesi yalnızca macOS'ta yapılır. TestFlight derlemesi GitHub Actions ile
+  alınır: [`docs/testflight.md`](docs/testflight.md).
