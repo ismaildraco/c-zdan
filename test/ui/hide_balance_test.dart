@@ -51,6 +51,8 @@ void main() {
     await tester.tap(find.byKey(const Key('nav-ayarlar')));
     await tester.pumpAndSettle();
     final tile = find.byKey(const Key('gizle'));
+    await tester.scrollUntilVisible(tile, 200);
+    await tester.pumpAndSettle();
     expect(tester.widget<SwitchListTile>(tile).value, isTrue);
 
     await tester.tap(tile);

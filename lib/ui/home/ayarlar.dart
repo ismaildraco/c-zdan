@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/theme.dart';
+import '../../domain/price_alert.dart';
 import '../../state/auth_controller.dart';
 import '../../state/market_controller.dart';
 import '../../state/settings_controller.dart';
@@ -15,9 +16,8 @@ class AyarlarScreen extends StatefulWidget {
 }
 
 class _AyarlarScreenState extends State<AyarlarScreen> {
-  // Bildirim ve kilit anahtarları şimdilik yalnızca ekranda durur, kaydedilmez
-  // ve bir işe bağlı değildir.
-  bool _notifications = true;
+  // Kilit anahtarı şimdilik yalnızca ekranda durur, kaydedilmez ve bir işe
+  // bağlı değildir.
   bool _lock = true;
 
   @override
@@ -96,9 +96,14 @@ class _AyarlarScreenState extends State<AyarlarScreen> {
             _SwitchRow(
               id: 'bildirim',
               label: 'Fiyat bildirimleri',
-              value: _notifications,
-              onChanged: (v) => setState(() => _notifications = v),
+              value: settings.priceAlerts,
+              onChanged: settings.setPriceAlerts,
             ),
+            if (settings.priceAlerts)
+              _ThresholdRow(
+                value: settings.alertThreshold,
+                onChanged: settings.setAlertThreshold,
+              ),
             const _ValueRow('Görünüm', 'Sistem', muted: true),
           ]),
           _Group('Güvenlik', [
@@ -203,6 +208,63 @@ class _ValueRow extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Hangi büyüklükte günlük değişimin bildirileceği.
+class _ThresholdRow extends StatelessWidget {
+  const _ThresholdRow({required this.value, required this.onChanged});
+
+  final double value;
+  final ValueChanged<double> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const Text(
+            'Değişim eşiği',
+            style: TextStyle(fontSize: 15, fontWeight: FontWeight.w500),
+          ),
+          const SizedBox(height: 4),
+          const Text(
+            'Elindeki bir varlık gün içinde bu kadar yükselir ya da düşerse '
+            'haber verilir. Yalnızca uygulama açıkken çalışır.',
+            style: TextStyle(fontSize: 13, color: AppColors.muted),
+          ),
+          const SizedBox(height: 8),
+          Wrap(
+            // Beş seçenek dar telefonda da tek satıra sığsın.
+            spacing: 6,
+            runSpacing: 4,
+            children: [
+              for (final t in alertThresholds)
+                ChoiceChip(
+                  key: Key('esik-${_label(t)}'),
+                  label: Text('%${_label(t).replaceAll('.', ',')}'),
+                  selected: t == value,
+                  showCheckmark: false,
+                  labelPadding: const EdgeInsets.symmetric(horizontal: 2),
+                  selectedColor: AppColors.green,
+                  labelStyle: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
+                    color: t == value ? Colors.white : AppColors.ink,
+                  ),
+                  onSelected: (_) => onChanged(t),
+                ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  /// `2.0` -> `2`, `0.5` -> `0.5`
+  static String _label(double t) =>
+      t == t.roundToDouble() ? '${t.round()}' : '$t';
 }
 
 class _SwitchRow extends StatelessWidget {

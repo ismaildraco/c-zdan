@@ -47,6 +47,7 @@ void main() {
         'Fiyat kaynağı',
         'Sürüm',
       ]) {
+        await tester.scrollUntilVisible(find.text(t), 100);
         expect(find.text(t), findsOneWidget, reason: t);
       }
     });
@@ -55,6 +56,7 @@ void main() {
       tester,
     ) async {
       await openAyarlar(tester);
+      await tester.scrollUntilVisible(find.text('Test fiyatları'), 200);
       expect(find.text('Test fiyatları'), findsOneWidget);
       expect(find.text('Harem Altın'), findsNothing);
     });

@@ -35,6 +35,27 @@ void main() {
     expect(second.hideBalance, isFalse);
   });
 
+  test('fiyat bildirimi açık ve eşik %2 başlar, seçimler korunur', () async {
+    final first = SettingsController();
+    await first.load();
+    expect(first.priceAlerts, isTrue);
+    expect(first.alertThreshold, 2);
+    await first.setPriceAlerts(false);
+    await first.setAlertThreshold(0.5);
+
+    final second = SettingsController();
+    await second.load();
+    expect(second.priceAlerts, isFalse);
+    expect(second.alertThreshold, 0.5);
+  });
+
+  test('listede olmayan kayıtlı eşik yerine varsayılan kullanılır', () async {
+    SharedPreferences.setMockInitialValues({'alertThreshold': 0.0});
+    final settings = SettingsController();
+    await settings.load();
+    expect(settings.alertThreshold, 2);
+  });
+
   test('değişiklik dinleyicilere kaydı beklemeden bildirilir', () {
     final settings = SettingsController();
     var calls = 0;

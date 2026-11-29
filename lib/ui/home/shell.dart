@@ -4,6 +4,7 @@ import '../widgets/bottom_nav.dart';
 import 'ayarlar.dart';
 import 'piyasa.dart';
 import 'portfoy.dart';
+import 'price_alert_banner.dart';
 
 /// Oturum açıkken görünen ana kabuk: alt menü ve üç sekme.
 class HomeShell extends StatefulWidget {
@@ -19,9 +20,20 @@ class _HomeShellState extends State<HomeShell> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: IndexedStack(
-        index: _index,
-        children: const [PortfoyScreen(), PiyasaScreen(), AyarlarScreen()],
+      body: Column(
+        children: [
+          Expanded(
+            child: IndexedStack(
+              index: _index,
+              children: const [
+                PortfoyScreen(),
+                PiyasaScreen(),
+                AyarlarScreen(),
+              ],
+            ),
+          ),
+          const PriceAlertBanner(),
+        ],
       ),
       bottomNavigationBar: AppBottomNav(
         index: _index,

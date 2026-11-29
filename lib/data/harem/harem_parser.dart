@@ -49,6 +49,22 @@ double? parseHaremNumber(Object? value) {
   return (d != null && d.isFinite) ? d : null;
 }
 
+final RegExp _haremTime = RegExp(
+  r'^(\d{2})-(\d{2})-(\d{4}) (\d{2}):(\d{2}):(\d{2})$',
+);
+
+/// Satırdaki `tarih` alanını (`'28-11-2026 00:08:30'`, Türkiye saati) cihazın
+/// yerel saati sayarak okur. Başka biçimde ya da olmayan bir tarihte `null` döner.
+DateTime? parseHaremTime(Object? value) {
+  if (value is! String) return null;
+  final match = _haremTime.firstMatch(value.trim());
+  if (match == null) return null;
+  final p = [for (var i = 1; i <= 6; i++) int.parse(match.group(i)!)];
+  final time = DateTime(p[2], p[1], p[0], p[3], p[4], p[5]);
+  // DateTime taşan değerleri sonraki aya kaydırır (31 Şubat gibi).
+  return time.day == p[0] && time.month == p[1] ? time : null;
+}
+
 /// Bir `price_changed` olayını fiyatlara çevirir. Beklenmeyen biçimde çökmez,
 /// boş sonuç döner. Bozuk ya da sıfır/negatif fiyatlı satır atlanır, diğerleri
 /// korunur. Günlük değişim sitedeki gibi satış fiyatının kapanışa göre farkıdır.
@@ -80,6 +96,7 @@ HaremSnapshot parseHaremEvent(Object? event, {required DateTime receivedAt}) {
       sell: sell,
       changePercent: change,
       updatedAt: receivedAt,
+      sourceTime: parseHaremTime(row['tarih']),
     );
     if (kind != null) {
       quotes[kind] = quote;

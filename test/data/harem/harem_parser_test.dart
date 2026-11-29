@@ -323,5 +323,25 @@ void main() {
       expect(s.ons!.buy, 3643.2);
       expect(s.ons!.sell, 3643.6);
     });
+
+    test('kaynağın zamanı okunur, güncellik zamanı varış anı kalır', () {
+      final s = parseHaremEvent(real, receivedAt: _t);
+      final usd = s.quotes[AssetKind.usd]!;
+      expect(usd.sourceTime, DateTime(2026, 11, 28, 0, 8, 30));
+      expect(usd.updatedAt, _t);
+    });
+
+    test('zaman yoksa ya da biçimi farklıysa kaynak zamanı boştur', () {
+      expect(
+        parseHaremEvent(
+          real,
+          receivedAt: _t,
+        ).quotes[AssetKind.silver]!.sourceTime,
+        isNull,
+      );
+      for (final bad in ['', '2026-11-28 00:08:30', '31-02-2026 10:00:00', 5]) {
+        expect(parseHaremTime(bad), isNull, reason: '$bad');
+      }
+    });
   });
 }

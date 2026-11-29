@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import 'core/theme.dart';
 import 'domain/asset_kind.dart';
 import 'domain/models.dart';
+import 'state/alerts_controller.dart';
 import 'state/auth_controller.dart';
 import 'ui/account/hesap_sil.dart';
 import 'ui/account/profil.dart';
@@ -45,10 +46,16 @@ class _CuzdanAppState extends State<CuzdanApp> {
   String? _session;
   bool _wasRecovering = false;
   final _navigatorKey = GlobalKey<NavigatorState>();
+  late final AlertsController _alerts;
 
   @override
   void initState() {
     super.initState();
+    _alerts = AlertsController(
+      widget.market,
+      widget.portfolio,
+      widget.settings,
+    )..load();
     widget.auth.addListener(_syncSession);
     _syncSession();
   }
@@ -56,6 +63,7 @@ class _CuzdanAppState extends State<CuzdanApp> {
   @override
   void dispose() {
     widget.auth.removeListener(_syncSession);
+    _alerts.dispose();
     super.dispose();
   }
 
@@ -73,6 +81,7 @@ class _CuzdanAppState extends State<CuzdanApp> {
     _session = id;
     if (id == null) {
       widget.portfolio.reset();
+      _alerts.reset();
     } else {
       widget.portfolio.load();
     }
@@ -90,6 +99,7 @@ class _CuzdanAppState extends State<CuzdanApp> {
         ChangeNotifierProvider<SettingsController>.value(
           value: widget.settings,
         ),
+        ChangeNotifierProvider<AlertsController>.value(value: _alerts),
       ],
       child: MaterialApp(
         title: 'Cüzdan',

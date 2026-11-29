@@ -83,6 +83,19 @@ sorun beklenmez, ama bu fiyatları mağazadaki bir uygulamada kullanıcılara da
 Akış haber verilmeden değişebilir ya da engellenebilir; kopunca uygulama son fiyatı tutar
 ve rozet "Son güncelleme" olur.
 
+## Fiyat bildirimleri
+
+Elindeki bir varlığın **günlük değişimi** eşiğe ulaşınca alt menünün üstünde bir uyarı
+kartı çıkar. Eşik Ayarlar'dan seçilir (%0,5 · 1 · 2 · 3 · 5, varsayılan %2); anahtar
+varsayılan açıktır. Kart "Tamam"a basılana dek durur; kapatılan varlık aynı gün aynı
+yönde yeniden bildirilmez.
+
+- **Yalnızca uygulama açıkken çalışır.** Telefon bildirimi gönderilmez; uygulama kapalı
+  ya da arka plandayken haber verilmez.
+- Harem fiyatlarında satırın kendi `tarih` alanı bugüne ait değilse uyarı çıkmaz (piyasa
+  kapalıyken önceki günün değişimi yinelenmesin diye).
+- Hedef fiyat alarmı yoktur.
+
 ## Kod yapısı
 
 ```
@@ -119,7 +132,7 @@ doğruluğunu ayrıca kontrol etmek gerekir.
 - Çevrimdışı çalışma yok: bağlantı yoksa değişiklik kaydedilmez, hata gösterilir ve
   liste eski haline döner. Çıkış yapmak da bağlantı ister.
 - İki cihazdan aynı anda düzenleme: en son kaydeden kazanır.
-- Karanlık tema yok. Ayarlar'daki bildirim ve uygulama kilidi anahtarları ekranda
+- Karanlık tema yok. Ayarlar'daki uygulama kilidi anahtarı ekranda
   durur ama kaydedilmez ve bir işe bağlı değildir. (Bakiyeyi gizle çalışır ve cihazda
   saklanır; Portföy'deki göz düğmesiyle aynı ayardır. "Aynı türleri birleştir" de
 çalışır, varsayılan kapalıdır ve yalnızca görünümü değiştirir; kayıtlar ayrı saklanır.)

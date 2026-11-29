@@ -8,6 +8,7 @@ class Quote {
     required this.sell,
     required this.changePercent,
     required this.updatedAt,
+    this.sourceTime,
   });
 
   final String symbol;
@@ -17,6 +18,9 @@ class Quote {
   /// Günlük değişim, yüzde olarak. Negatif değer düşüş demektir.
   final double changePercent;
   final DateTime updatedAt;
+
+  /// Kaynağın bu fiyat için bildirdiği zaman. Kaynak vermiyorsa `null`.
+  final DateTime? sourceTime;
 }
 
 /// Oturum açmış kullanıcının profil bilgileri.
