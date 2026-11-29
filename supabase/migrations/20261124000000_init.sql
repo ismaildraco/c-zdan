@@ -15,6 +15,11 @@ create table public.holdings (
 
 create index holdings_user_id_idx on public.holdings (user_id);
 
+-- Yeni Supabase projeleri tabloları API'ye kendiliğinden açmayabilir; izin
+-- açıkça verilir. Yalnızca giriş yapmış kullanıcı erişir, hangi satırları
+-- göreceğini aşağıdaki kurallar belirler.
+grant select, insert, update, delete on public.holdings to authenticated;
+
 -- Satır düzeyinde güvenlik: herkes yalnızca kendi satırlarını görür ve değiştirir.
 alter table public.holdings enable row level security;
 
