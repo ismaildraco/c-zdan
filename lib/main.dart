@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'ads/ad_config.dart';
+import 'ads/create_ads.dart';
 import 'app.dart';
 import 'bootstrap.dart';
 import 'core/config.dart';
@@ -30,6 +32,7 @@ Future<void> main() async {
       market: market,
       portfolio: portfolio,
       settings: settings,
+      ads: createAds(AdConfig.fromEnvironment),
     ),
   );
 }

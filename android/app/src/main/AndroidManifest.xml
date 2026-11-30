@@ -36,6 +36,12 @@
                 <data android:scheme="io.cuzdan.app" android:host="login-callback" />
             </intent-filter>
         </activity>
+        <!-- AdMob uygulama kimliği. Bu, Google'ın örnek kimliğidir: AdMob'da
+             henüz Android uygulaması yok. Android'i yayımlamadan önce gerçeğiyle
+             değiştir (bkz. lib/ads/ad_config.dart). -->
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="ca-app-pub-3940256099942544~3347511713" />
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
         <meta-data

@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
+import '../../ads/ads.dart';
 import '../widgets/bottom_nav.dart';
 import 'ayarlar.dart';
 import 'piyasa.dart';
@@ -33,6 +35,7 @@ class _HomeShellState extends State<HomeShell> {
             ),
           ),
           const PriceAlertBanner(),
+          context.read<Ads>().banner(),
         ],
       ),
       bottomNavigationBar: AppBottomNav(

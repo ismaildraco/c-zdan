@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import '../../ads/ads.dart';
 import '../../core/format.dart';
 import '../../core/theme.dart';
 import '../../domain/asset_kind.dart';
@@ -70,6 +71,9 @@ class _VarlikEkleScreenState extends State<VarlikEkleScreen> {
       _saveError = null;
     });
     final portfolio = context.read<PortfolioController>();
+    final ads = context.read<Ads>();
+    // İlk varlık reklamsız eklenir; miktar düzenlemek de reklam göstermez.
+    final showAd = !_isEdit && portfolio.holdings.isNotEmpty;
     try {
       final ok = _isEdit
           ? await portfolio.update(
@@ -81,6 +85,7 @@ class _VarlikEkleScreenState extends State<VarlikEkleScreen> {
       if (!mounted) return;
       if (ok) {
         Navigator.of(context).pop();
+        if (showAd) ads.showInterstitial();
       } else {
         setState(() => _saveError = portfolio.error);
       }

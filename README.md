@@ -98,12 +98,38 @@ yönde yeniden bildirilmez.
   kapalıyken önceki günün değişimi yinelenmesin diye).
 - Hedef fiyat alarmı yoktur.
 
+## Reklamlar
+
+Google AdMob (`lib/ads/`). Yalnızca iOS ve Android'de; web ve testlerde reklam yoktur.
+
+- **Banner** (320×50): Portföy, Piyasa ve Ayarlar'da alt menünün üstünde.
+- **Geçiş reklamı** (tam ekran): yeni bir varlık kaydedildikten sonra. İlk varlık
+  reklamsız eklenir, miktar düzenlemek reklam göstermez, reklam yüklenmemişse
+  hiçbir şey beklenmez.
+- İlk açılışta, gerekiyorsa Google'ın izin penceresi ve iOS'un takip izni sorulur.
+  İzin verilmezse reklam yine gösterilir, kişiselleştirilmez.
+
+`--dart-define=ADS=` değeri: `test` (varsayılan, Google'ın deneme reklamları), `live`
+(AdMob'daki gerçek birimler), `off`. **Geliştirirken ve TestFlight'ta `test` kullan:**
+kendi gerçek reklamına dokunmak AdMob hesabının askıya alınmasına yol açabilir.
+
+App Store'a göndermeden önce:
+
+- Gizlilik politikası yayımla; App Store Connect'te "App Privacy" beyanını reklam
+  SDK'sının topladığı verilerle (takip dahil) doldur.
+- AdMob → Gizlilik ve mesajlaşma altında Avrupa izin mesajını yayımla (ya da
+  uygulamayı Avrupa'da dağıtma).
+- Uygulama yayımlanınca AdMob'da mağaza bağlantısını ekle; o zamana kadar gerçek
+  reklam sunumu sınırlıdır.
+- Android için AdMob'da uygulama ve birimler henüz yok: Android deneme reklamı alır.
+
 ## Kod yapısı
 
 ```
 lib/core/      biçimlendirme (₺ 415.206,00), tema
 lib/domain/    saf Dart: modeller, net değer ve günlük değişim hesabı
 lib/data/      arayüzler ve sahte uygulamalar (fiyat, hesap, varlık deposu)
+lib/ads/       reklam arayüzü ve AdMob uygulaması
 lib/state/     ChangeNotifier denetleyicileri (provider ile verilir)
 lib/ui/        ekranlar (auth, home, assets, account) ve ortak parçalar
 test/          her katman için testler; test/support altında test yardımcıları

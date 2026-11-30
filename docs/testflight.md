@@ -62,8 +62,9 @@ Admin yetkisi verir; sızdığından şüphelenirsen aynı sayfadan iptal et (Re
 
 ## 4. Yükle
 
-Depo → Actions → **iOS TestFlight** → Run workflow. İki seçenek de varsayılanda
-kalabilir (yükle: açık, fiyat: `harem`).
+Depo → Actions → **iOS TestFlight** → Run workflow. Seçenekler varsayılanda
+kalabilir (yükle: açık, fiyat: `harem`, reklam: `test`). Reklamı `live` yapmayı
+yalnızca App Store'a gönderilecek derlemede düşün (bkz. ana README, Reklamlar).
 
 Başarılı olursa derleme birkaç dakika ile yarım saat içinde App Store Connect →
 uygulama → TestFlight altında görünür.

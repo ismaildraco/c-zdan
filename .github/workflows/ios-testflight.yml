@@ -18,6 +18,11 @@ on:
         type: choice
         options: [harem, fake]
         default: harem
+      ads:
+        description: "Reklam: test (deneme reklamı), live (gerçek), off"
+        type: choice
+        options: [test, live, "off"]
+        default: test
   push:
     paths:
       - .github/workflows/ios-testflight.yml
@@ -41,6 +46,7 @@ jobs:
       FLUTTER_VERSION: 3.50.1
       UPLOAD: ${{ github.event_name == 'workflow_dispatch' && inputs.upload }}
       PRICE_SOURCE: ${{ inputs.price_source || 'harem' }}
+      ADS: ${{ inputs.ads || 'test' }}
       # İkisi de genel değerlerdir; uygulamanın içine gömülür.
       SUPABASE_URL: ${{ vars.SUPABASE_URL }}
       SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY }}
@@ -95,6 +101,7 @@ jobs:
           flutter build ios --release --config-only --no-codesign \
             --build-number="$GITHUB_RUN_NUMBER" \
             --dart-define=PRICE_SOURCE="$PRICE_SOURCE" \
+            --dart-define=ADS="$ADS" \
             --dart-define=SUPABASE_URL="$SUPABASE_URL" \
             --dart-define=SUPABASE_ANON_KEY="$SUPABASE_ANON_KEY"
 

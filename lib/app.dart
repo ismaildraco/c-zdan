@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import 'ads/ads.dart';
 import 'core/theme.dart';
 import 'domain/asset_kind.dart';
 import 'domain/models.dart';
@@ -28,6 +29,7 @@ class CuzdanApp extends StatefulWidget {
     required this.market,
     required this.portfolio,
     required this.settings,
+    this.ads = const NoAds(),
     this.useGoogleFonts = true,
   });
 
@@ -35,6 +37,7 @@ class CuzdanApp extends StatefulWidget {
   final MarketController market;
   final PortfolioController portfolio;
   final SettingsController settings;
+  final Ads ads;
   final bool useGoogleFonts;
 
   @override
@@ -58,6 +61,8 @@ class _CuzdanAppState extends State<CuzdanApp> {
     )..load();
     widget.auth.addListener(_syncSession);
     _syncSession();
+    // İzin pencereleri ancak ilk ekran çizildikten sonra gösterilebilir.
+    WidgetsBinding.instance.addPostFrameCallback((_) => widget.ads.start());
   }
 
   @override
@@ -100,6 +105,7 @@ class _CuzdanAppState extends State<CuzdanApp> {
           value: widget.settings,
         ),
         ChangeNotifierProvider<AlertsController>.value(value: _alerts),
+        Provider<Ads>.value(value: widget.ads),
       ],
       child: MaterialApp(
         title: 'Yastık Altım',

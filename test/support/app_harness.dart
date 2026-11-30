@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:ui';
 
+import 'package:cuzdan/ads/ads.dart';
 import 'package:cuzdan/app.dart';
 import 'package:cuzdan/data/auth_repository.dart';
 import 'package:cuzdan/data/holdings_repository.dart';
@@ -50,6 +51,7 @@ Future<Harness> pumpApp(
   bool signedIn = false,
   HoldingsRepository? holdingsRepo,
   FakeAuthRepository? authRepo,
+  Ads ads = const NoAds(),
 }) async {
   final repo = authRepo ?? FakeAuthRepository();
   if (registered || signedIn) {
@@ -82,6 +84,7 @@ Future<Harness> pumpApp(
       market: market,
       portfolio: portfolio,
       settings: SettingsController(),
+      ads: ads,
       useGoogleFonts: false,
     ),
   );
