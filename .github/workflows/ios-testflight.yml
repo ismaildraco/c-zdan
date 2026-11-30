@@ -119,6 +119,20 @@ jobs:
             CODE_SIGNING_ALLOWED=NO \
             | xcbeautify --renderer github-actions
 
+      # İmzasız arşivde hazır çerçeveler (Google reklam SDK'sı) üreticinin
+      # imzasıyla kalır. Yüklemede yeniden imzalanırken o imzanın koşulu korunur
+      # ve Apple "Invalid Signature" (90035) ile reddeder. Hepsi geçici (ad hoc)
+      # imzayla değiştirilir; dağıtım imzası yüklemede atılır.
+      - name: Gömülü çerçevelerin imzasını sıfırla
+        run: |
+          app="$RUNNER_TEMP/Runner.xcarchive/Products/Applications/Runner.app"
+          for framework in "$app/Frameworks/"*.framework; do
+            echo "== $(basename "$framework")"
+            codesign -d -r- "$framework" 2>&1 || true
+            codesign --force --sign - "$framework"
+            codesign --verify --strict "$framework"
+          done
+
       - name: İmzala ve TestFlight'a yükle
         if: env.UPLOAD == 'true'
         env:
