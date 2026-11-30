@@ -1,4 +1,6 @@
-# Cüzdan
+# Yastık Altım
+
+Eski adı Cüzdan; paket ve uygulama kimliklerinde `cuzdan` olarak geçer.
 
 Altın ve döviz biriktirenler için iOS ve Android uygulaması. Kullanıcı elindeki
 varlıkları ve miktarlarını girer, uygulama bunların toplam değerini canlı

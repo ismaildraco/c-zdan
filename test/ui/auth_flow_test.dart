@@ -23,7 +23,7 @@ void main() {
 
   testWidgets('oturum yokken Giriş ekranı açılır', (tester) async {
     await pumpApp(tester);
-    expect(find.text('Cüzdan'), findsOneWidget);
+    expect(find.text('Yastık Altım'), findsOneWidget);
     expect(button('Giriş yap'), findsOneWidget);
     expect(find.textContaining('Google'), findsNothing);
     expect(find.textContaining('Apple'), findsNothing);

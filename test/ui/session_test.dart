@@ -128,6 +128,6 @@ void main() {
     expect(h.auth.user, isNull);
     expect(h.portfolio.holdings, isEmpty);
     expect(find.text('Amerikan Doları'), findsNothing);
-    expect(find.text('Cüzdan'), findsOneWidget); // Giriş ekranı
+    expect(find.text('Yastık Altım'), findsOneWidget); // Giriş ekranı
   });
 }

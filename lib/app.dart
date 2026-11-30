@@ -102,7 +102,7 @@ class _CuzdanAppState extends State<CuzdanApp> {
         ChangeNotifierProvider<AlertsController>.value(value: _alerts),
       ],
       child: MaterialApp(
-        title: 'Cüzdan',
+        title: 'Yastık Altım',
         navigatorKey: _navigatorKey,
         debugShowCheckedModeBanner: false,
         theme: buildTheme(useGoogleFonts: widget.useGoogleFonts),

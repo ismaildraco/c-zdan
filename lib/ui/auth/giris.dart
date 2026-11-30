@@ -67,7 +67,7 @@ class _GirisScreenState extends State<GirisScreen> {
               ),
               const SizedBox(height: 12),
               const Text(
-                'Cüzdan',
+                'Yastık Altım',
                 textAlign: TextAlign.center,
                 style: TextStyle(fontSize: 28, fontWeight: FontWeight.w700),
               ),

@@ -29,7 +29,8 @@ Ayrıntılar: [`supabase/README.md`](../supabase/README.md).
    projede de değiştirilmesi gerekir.
 2. [App Store Connect](https://appstoreconnect.apple.com) → Apps → **+** → New App:
    platform iOS, dil Türkçe, Bundle ID olarak yukarıdaki, SKU `cuzdan`. Ad App
-   Store'da benzersiz olmalı; "Cüzdan" alınmışsa başka bir ad yaz.
+   Store'da benzersiz olmalı; yalın "Yastık Altım" adlı bir uygulama zaten var,
+   ek sözcüklü bir ad yaz (telefondaki ad yine "Yastık Altım" kalır).
 3. App Store Connect → Users and Access → Integrations → App Store Connect API →
    Team Keys → **+**. Rol: **Admin** (bulut imzalama bunu ister). `.p8` dosyasını
    indir (yalnızca bir kez indirilebilir). **Key ID** ve sayfanın üstündeki
