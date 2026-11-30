@@ -77,7 +77,7 @@ Her çalıştırma yeni bir derleme numarası alır (GitHub'ın çalıştırma n
 
 ## Sınırlar
 
-- Uygulama simgesi hâlâ Flutter'ın varsayılan simgesidir. TestFlight'ta denemeye
-  engel değildir; App Store incelemesinden önce değiştirilmelidir.
+- Uygulama simgesi [`tool/ikon_uret.ps1`](../tool/ikon_uret.ps1) ile çizilir.
+  Simgeyi değiştirirsen betiği Windows'ta yeniden çalıştırıp PNG'leri gönder.
 - `harem` fiyatları kişisel deneme içindir. Başkalarına dağıtmadan önce Harem
   Altın'dan izin al (bkz. [ana README](../README.md)).
