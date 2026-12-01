@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import '../../core/links.dart';
 import '../../core/theme.dart';
 import '../../domain/price_alert.dart';
 import '../../state/auth_controller.dart';
@@ -19,6 +20,21 @@ class _AyarlarScreenState extends State<AyarlarScreen> {
   // Kilit anahtarı şimdilik yalnızca ekranda durur, kaydedilmez ve bir işe
   // bağlı değildir.
   bool _lock = true;
+
+  Future<void> _openPrivacyPolicy() async {
+    final open = context.read<LinkOpener>();
+    final messenger = ScaffoldMessenger.of(context);
+    var opened = false;
+    try {
+      opened = await open(privacyPolicyUrl);
+    } catch (e) {
+      debugPrint('Bağlantı açılamadı: $e');
+    }
+    if (opened || !mounted) return;
+    messenger.showSnackBar(
+      SnackBar(content: Text('Bağlantı açılamadı: $privacyPolicyUrl')),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -123,6 +139,11 @@ class _AyarlarScreenState extends State<AyarlarScreen> {
           _Group('Hakkında', [
             _ValueRow('Fiyat kaynağı', source),
             const _ValueRow('Sürüm', '0.1.0'),
+            _LinkRow(
+              id: 'gizlilik',
+              label: 'Gizlilik politikası',
+              onTap: _openPrivacyPolicy,
+            ),
           ]),
         ],
       ),
@@ -205,6 +226,41 @@ class _ValueRow extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// Dokununca uygulama dışında bir sayfa açan satır.
+class _LinkRow extends StatelessWidget {
+  const _LinkRow({required this.id, required this.label, required this.onTap});
+
+  final String id;
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      key: Key(id),
+      onTap: onTap,
+      child: Container(
+        constraints: const BoxConstraints(minHeight: 50),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        child: Row(
+          children: [
+            Expanded(
+              child: Text(
+                label,
+                style: const TextStyle(
+                  fontSize: 15,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+            ),
+            const Icon(Icons.open_in_new_rounded, color: AppColors.muted),
+          ],
+        ),
       ),
     );
   }

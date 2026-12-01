@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import 'ads/ads.dart';
+import 'core/links.dart';
 import 'core/theme.dart';
 import 'domain/asset_kind.dart';
 import 'domain/models.dart';
@@ -30,6 +31,7 @@ class CuzdanApp extends StatefulWidget {
     required this.portfolio,
     required this.settings,
     this.ads = const NoAds(),
+    this.openLink = openInBrowser,
     this.useGoogleFonts = true,
   });
 
@@ -38,6 +40,7 @@ class CuzdanApp extends StatefulWidget {
   final PortfolioController portfolio;
   final SettingsController settings;
   final Ads ads;
+  final LinkOpener openLink;
   final bool useGoogleFonts;
 
   @override
@@ -106,6 +109,7 @@ class _CuzdanAppState extends State<CuzdanApp> {
         ),
         ChangeNotifierProvider<AlertsController>.value(value: _alerts),
         Provider<Ads>.value(value: widget.ads),
+        Provider<LinkOpener>.value(value: widget.openLink),
       ],
       child: MaterialApp(
         title: 'Yastık Altım',

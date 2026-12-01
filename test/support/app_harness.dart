@@ -3,6 +3,7 @@ import 'dart:ui';
 
 import 'package:cuzdan/ads/ads.dart';
 import 'package:cuzdan/app.dart';
+import 'package:cuzdan/core/links.dart';
 import 'package:cuzdan/data/auth_repository.dart';
 import 'package:cuzdan/data/holdings_repository.dart';
 import 'package:cuzdan/domain/models.dart';
@@ -52,6 +53,7 @@ Future<Harness> pumpApp(
   HoldingsRepository? holdingsRepo,
   FakeAuthRepository? authRepo,
   Ads ads = const NoAds(),
+  LinkOpener openLink = openInBrowser,
 }) async {
   final repo = authRepo ?? FakeAuthRepository();
   if (registered || signedIn) {
@@ -85,6 +87,7 @@ Future<Harness> pumpApp(
       portfolio: portfolio,
       settings: SettingsController(),
       ads: ads,
+      openLink: openLink,
       useGoogleFonts: false,
     ),
   );
