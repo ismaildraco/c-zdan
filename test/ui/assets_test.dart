@@ -27,6 +27,18 @@ void main() {
   }
 
   group('Varlık ekle', () {
+    testWidgets('tür düğmeleri alt alta değil yan yana dizilir', (
+      tester,
+    ) async {
+      await openEkle(tester);
+
+      final gram = tester.getRect(find.byKey(const Key('tur-gramGold')));
+      final gold22 = tester.getRect(find.byKey(const Key('tur-gold22')));
+      expect(gold22.top, gram.top);
+      expect(gold22.left, greaterThan(gram.left));
+      expect(gram.width, lessThan(200));
+    });
+
     testWidgets('USD ve 2.500 için önizleme 102.950,00 TL gösterir', (
       tester,
     ) async {

@@ -33,6 +33,7 @@ class CuzdanApp extends StatefulWidget {
     this.ads = const NoAds(),
     this.openLink = openInBrowser,
     this.useGoogleFonts = true,
+    this.fontFamily,
   });
 
   final AuthController auth;
@@ -42,6 +43,9 @@ class CuzdanApp extends StatefulWidget {
   final Ads ads;
   final LinkOpener openLink;
   final bool useGoogleFonts;
+
+  /// `useGoogleFonts` kapalıyken kullanılacak yazı tipi (mağaza görselleri).
+  final String? fontFamily;
 
   @override
   State<CuzdanApp> createState() => _CuzdanAppState();
@@ -115,7 +119,10 @@ class _CuzdanAppState extends State<CuzdanApp> {
         title: 'Yastık Altım',
         navigatorKey: _navigatorKey,
         debugShowCheckedModeBanner: false,
-        theme: buildTheme(useGoogleFonts: widget.useGoogleFonts),
+        theme: buildTheme(
+          useGoogleFonts: widget.useGoogleFonts,
+          fontFamily: widget.fontFamily,
+        ),
         home: const _Root(),
         onGenerateRoute: _route,
       ),

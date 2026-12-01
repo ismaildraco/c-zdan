@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import '../../core/app_info.dart';
 import '../../core/links.dart';
 import '../../core/theme.dart';
 import '../../domain/price_alert.dart';
@@ -17,10 +18,6 @@ class AyarlarScreen extends StatefulWidget {
 }
 
 class _AyarlarScreenState extends State<AyarlarScreen> {
-  // Kilit anahtarı şimdilik yalnızca ekranda durur, kaydedilmez ve bir işe
-  // bağlı değildir.
-  bool _lock = true;
-
   Future<void> _openPrivacyPolicy() async {
     final open = context.read<LinkOpener>();
     final messenger = ScaffoldMessenger.of(context);
@@ -120,15 +117,8 @@ class _AyarlarScreenState extends State<AyarlarScreen> {
                 value: settings.alertThreshold,
                 onChanged: settings.setAlertThreshold,
               ),
-            const _ValueRow('Görünüm', 'Sistem', muted: true),
           ]),
           _Group('Güvenlik', [
-            _SwitchRow(
-              id: 'kilit',
-              label: 'Parmak izi / Face ID ile aç',
-              value: _lock,
-              onChanged: (v) => setState(() => _lock = v),
-            ),
             _SwitchRow(
               id: 'gizle',
               label: 'Bakiyeyi gizle',
@@ -138,7 +128,7 @@ class _AyarlarScreenState extends State<AyarlarScreen> {
           ]),
           _Group('Hakkında', [
             _ValueRow('Fiyat kaynağı', source),
-            const _ValueRow('Sürüm', '0.1.0'),
+            const _ValueRow('Sürüm', appVersion),
             _LinkRow(
               id: 'gizlilik',
               label: 'Gizlilik politikası',
@@ -192,11 +182,10 @@ class _Group extends StatelessWidget {
 }
 
 class _ValueRow extends StatelessWidget {
-  const _ValueRow(this.label, this.value, {this.muted = false});
+  const _ValueRow(this.label, this.value);
 
   final String label;
   final String value;
-  final bool muted;
 
   @override
   Widget build(BuildContext context) {
@@ -208,10 +197,10 @@ class _ValueRow extends StatelessWidget {
           Expanded(
             child: Text(
               label,
-              style: TextStyle(
+              style: const TextStyle(
                 fontSize: 15,
                 fontWeight: FontWeight.w500,
-                color: muted ? AppColors.muted : AppColors.ink,
+                color: AppColors.ink,
               ),
             ),
           ),

@@ -14,9 +14,10 @@ class AppColors {
 }
 
 /// Tek açık tema. Testlerde `useGoogleFonts: false` verilir (ağ çağrısı yok).
-ThemeData buildTheme({bool useGoogleFonts = true}) {
+ThemeData buildTheme({bool useGoogleFonts = true, String? fontFamily}) {
   final base = ThemeData(
     useMaterial3: true,
+    fontFamily: fontFamily,
     scaffoldBackgroundColor: AppColors.background,
     colorScheme: ColorScheme.fromSeed(
       seedColor: AppColors.green,

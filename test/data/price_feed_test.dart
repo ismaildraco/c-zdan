@@ -30,6 +30,9 @@ void main() {
     final sub = feed.quotes.listen((_) => count++);
     await Future<void>.delayed(const Duration(milliseconds: 60));
     feed.dispose();
+    // Kapanmadan hemen önce eklenen olay dinleyiciye hâlâ ulaşabilir; önce o
+    // gelsin, sonra say.
+    await Future<void>.delayed(const Duration(milliseconds: 10));
     final atDispose = count;
     await Future<void>.delayed(const Duration(milliseconds: 80));
     expect(count, atDispose);

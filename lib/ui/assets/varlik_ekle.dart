@@ -247,7 +247,6 @@ class _TypeChip extends StatelessWidget {
       child: Container(
         height: 44,
         padding: const EdgeInsets.symmetric(horizontal: 16),
-        alignment: Alignment.center,
         decoration: BoxDecoration(
           color: selected ? AppColors.green : AppColors.card,
           borderRadius: BorderRadius.circular(999),
@@ -255,12 +254,16 @@ class _TypeChip extends StatelessWidget {
             color: selected ? AppColors.green : const Color(0xFFD5DCD7),
           ),
         ),
-        child: Text(
-          label,
-          style: TextStyle(
-            fontSize: 14,
-            fontWeight: selected ? FontWeight.w700 : FontWeight.w600,
-            color: selected ? Colors.white : AppColors.ink,
+        // `alignment` verilseydi kutu bütün genişliği kaplar, düğmeler alt alta dizilirdi.
+        child: Center(
+          widthFactor: 1,
+          child: Text(
+            label,
+            style: TextStyle(
+              fontSize: 14,
+              fontWeight: selected ? FontWeight.w700 : FontWeight.w600,
+              color: selected ? Colors.white : AppColors.ink,
+            ),
           ),
         ),
       ),

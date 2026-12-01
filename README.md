@@ -160,8 +160,7 @@ doğruluğunu ayrıca kontrol etmek gerekir.
 - Çevrimdışı çalışma yok: bağlantı yoksa değişiklik kaydedilmez, hata gösterilir ve
   liste eski haline döner. Çıkış yapmak da bağlantı ister.
 - İki cihazdan aynı anda düzenleme: en son kaydeden kazanır.
-- Karanlık tema yok. Ayarlar'daki uygulama kilidi anahtarı ekranda
-  durur ama kaydedilmez ve bir işe bağlı değildir. (Bakiyeyi gizle çalışır ve cihazda
+- Karanlık tema ve uygulama kilidi (Face ID) yok. (Bakiyeyi gizle çalışır ve cihazda
   saklanır; Portföy'deki göz düğmesiyle aynı ayardır. "Aynı türleri birleştir" de
 çalışır, varsayılan kapalıdır ve yalnızca görünümü değiştirir; kayıtlar ayrı saklanır.)
 - Profil'de e-posta ve fotoğraf değiştirilemez.

@@ -42,7 +42,6 @@ void main() {
         'Değer hesabı',
         'Alış fiyatı',
         'Fiyat bildirimleri',
-        'Parmak izi / Face ID ile aç',
         'Bakiyeyi gizle',
         'Fiyat kaynağı',
         'Sürüm',
@@ -50,6 +49,15 @@ void main() {
         await tester.scrollUntilVisible(find.text(t), 100);
         expect(find.text(t), findsOneWidget, reason: t);
       }
+    });
+
+    testWidgets('çalışmayan seçenekler gösterilmez', (tester) async {
+      await openAyarlar(tester);
+      await tester.scrollUntilVisible(find.text('Sürüm'), 200);
+
+      expect(find.text('Parmak izi / Face ID ile aç'), findsNothing);
+      expect(find.text('Görünüm'), findsNothing);
+      expect(find.text('0.1.0'), findsNothing);
     });
 
     testWidgets('fiyat kaynağı olarak gerçekte bağlı akışı yazar', (
