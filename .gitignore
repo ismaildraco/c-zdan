@@ -50,3 +50,6 @@ app.*.map.json
 
 # Apple anahtar dosyaları depoya girmesin
 *.p8
+
+# Mağaza görselleri için indirilen yazı tipleri (bkz. tool/magaza_gorselleri_test.dart)
+tool/fonts/
